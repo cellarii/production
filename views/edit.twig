@@ -1,0 +1,54 @@
+{% extends "__layout.twig" %}
+
+{% block content %}
+    <h1>Редактирование объекта</h1>
+    <hr>
+    
+    {% if message %}
+        <div class="alert alert-info">
+            {{ message }}
+            <a href="/vasteras-area/{{ id }}">открыть изменённый объект</a>
+        </div>
+    {% endif %}
+    
+    <form action="" enctype="multipart/form-data" method="POST" class="row g-3">
+        <div class="col-4">
+            <label class="form-label">Название</label>
+            <input type="text" class="form-control" name="title" value="{{ object.title }}">
+        </div>
+        
+        <div class="col-4">
+            <label class="form-label">Краткое описание</label>
+            <input type="text" class="form-control" name="description" value="{{ object.description }}">
+        </div>
+        
+        <div class="col-4">
+            <label class="form-label">Тип</label>
+            <select class="form-control" name="type_id">
+                {% for type in types %}
+                    <option value="{{ type.id }}" {% if type.id == object.type_id %}selected{% endif %}>
+                        {{ type.name|title }}
+                    </option>  
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Текущее изображение</label><br>
+            {% if object.image %}
+                <img src="{{ object.image }}" style="max-width: 200px; margin-bottom: 10px;"><br>
+            {% endif %}
+            <input class="form-control" type="file" name="image">
+        </div>
+        
+        <div class="col-12">
+            <textarea name="info" placeholder="Полное описание..." class="form-control" rows="5">{{ object.info }}</textarea>
+        </div>
+        
+        <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+            <a href="/vasteras-area/{{ object.id }}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+
+{% endblock %}
