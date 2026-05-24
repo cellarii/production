@@ -10,10 +10,11 @@ require_once "../controllers/AreaObjectCreateController.php";
 require_once "../controllers/TypeCreateController.php";
 require_once "../controllers/AreaObjectDeleteController.php";
 require_once "../controllers/AreaObjectUpdateController.php";
-require_once "../middlewares/LooginRequiredMiddleware.php";
+require_once "../middlewares/LoginRequiredMiddleware.php";
 require_once "../controllers/SetWelcomeController.php";
 require_once "../controllers/LoginController.php";
 require_once "../controllers/LogoutController.php";
+require_once "../middlewares/LogVisitMiddleware.php";
 
 $loader = new \Twig\Loader\FilesystemLoader('../views');
 
@@ -30,19 +31,27 @@ $router=new Router($twig, $pdo);
 $router->add("/login", LoginController::class);
 $router->add("/logout", LogoutController::class);
 $router->add("/set-welcome/", SetWelcomeController::class)
-    ->middleware(new LooginRequiredMiddleware);
+    ->middleware(new LoginRequiredMiddleware)
+    ->middleware(new LogVisitMiddleware);
 $router->add("/", MainController::class)
-    ->middleware(new LooginRequiredMiddleware);
+    ->middleware(new LoginRequiredMiddleware)
+    ->middleware(new LogVisitMiddleware);
 $router->add("/vasteras-area/(?P<id>\d+)", ObjectController::class)
-    ->middleware(new LooginRequiredMiddleware);
+    ->middleware(new LoginRequiredMiddleware)
+    ->middleware(new LogVisitMiddleware);
 $router->add("/search", SearchController::class)
-    ->middleware(new LooginRequiredMiddleware);
+    ->middleware(new LoginRequiredMiddleware)
+    ->middleware(new LogVisitMiddleware);
 $router->add("/vasteras-area/create", AreaObjectCreateController::class)
-    ->middleware(new LooginRequiredMiddleware);
+    ->middleware(new LoginRequiredMiddleware)
+    ->middleware(new LogVisitMiddleware);
 $router->add("/new-type/create", TypeCreateController::class)
-    ->middleware(new LooginRequiredMiddleware);
+    ->middleware(new LoginRequiredMiddleware)
+    ->middleware(new LogVisitMiddleware);
 $router->add("/vasteras-area/(?P<id>\d+)/delete", AreaObjectDeleteController::class)
-    ->middleware(new LooginRequiredMiddleware);
+    ->middleware(new LoginRequiredMiddleware)
+    ->middleware(new LogVisitMiddleware);
 $router->add("/vasteras-area/(?P<id>\d+)/edit", AreaObjectUpdateController::class)
-    ->middleware(new LooginRequiredMiddleware);
+    ->middleware(new LoginRequiredMiddleware)
+    ->middleware(new LogVisitMiddleware);
 $router->get_or_default(Controller404::class);

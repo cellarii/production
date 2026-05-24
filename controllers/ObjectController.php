@@ -14,7 +14,7 @@ class ObjectController extends BaseAreaTwigController{
         $context['description']=$data['description'];
         $context['url_title'] = "vasteras-area/" . $data['id'];
         
-        $context['my_session_message'] = $_SESSION['welcome_message'];
+        $context['my_session_message'] = $_SESSION['welcome_message'] ?? '';
         
         $show=$_GET['show'] ?? '';
 
